@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="description" content="An editable Numbers-style view of the Price model worksheet." />
+    <title>Price model · Numbers sheet view</title>
+    <link rel="stylesheet" href="/meetscalc/beta.css" />
+    <script src="/meetscalc/encrypted-labels.js" defer></script>
+    <script src="/meetscalc/beta.js" defer></script>
+  </head>
+  <body>
+    <main class="sheet-app">
+      <header class="window-bar">
+        <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="document-title">CodingAndDeductionChallenge_4thPeriodStudents</div>
+        <a class="calculator-link" href="/meetscalc">Calculator</a>
+      </header>
+
+      <nav class="sheet-tabs" aria-label="Worksheets">
+        <span class="sheet-tab active" aria-current="page">Price model</span>
+        <span class="view-label">Editable input cells</span>
+      </nav>
+
+      <section class="sheet-tools" aria-label="Sheet controls">
+        <div class="selection-status" id="selection-status">Cell B17 selected</div>
+        <div class="tool-actions">
+          <button id="hide-row" type="button" disabled>Hide row</button>
+          <button id="hide-column" type="button" disabled>Hide column</button>
+          <button id="reset-view" type="button">Reset view</button>
+        </div>
+      </section>
+
+      <section class="hidden-controls" id="hidden-controls" aria-live="polite" hidden>
+        <span>Hidden</span>
+        <div id="hidden-items"></div>
+        <button id="show-all" type="button">Show all</button>
+      </section>
+
+      <section class="formula-bar" aria-label="Selected cell contents">
+        <output class="cell-address" id="cell-address">B17</output>
+        <span class="fx-mark" aria-hidden="true">fx</span>
+        <output class="cell-formula" id="cell-formula"></output>
+      </section>
+
+      <section class="sheet-viewport" aria-label="Price model worksheet">
+        <table class="sheet-grid" id="sheet-grid" aria-label="Price model worksheet cells">
+          <colgroup id="sheet-columns"></colgroup>
+          <thead><tr id="column-headers"></tr></thead>
+          <tbody id="sheet-rows"></tbody>
+        </table>
+      </section>
+
+      <footer class="sheet-statusbar">
+        <span>Price model</span>
+        <span id="view-status">33 rows · 10 columns</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -12,6 +12,12 @@ ingress:
   rules:
     - match:
         path:
+          prefix: /meetscalc/beta
+      component:
+        name: meetscalc
+        rewrite: /beta.html
+    - match:
+        path:
           prefix: /meetscalc
       component:
         name: meetscalc

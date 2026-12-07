@@ -2,6 +2,8 @@
 
 A static, single-page JavaScript conversion of the workbook’s `Price model` sheet. The app evaluates the Numbers formulas in the browser and keeps the source’s encrypted label cells as OpenPGP ciphertext. A visitor may decrypt those labels locally with their own key; the page does not save or transmit the key, passphrase, or plaintext.
 
+The Numbers-style sheet view is available at `/meetscalc/beta`. Its source input cells are editable and recalculate the dependent values; the PGP label cells remain ciphertext and the page has no decryption controls. Row and column sizes and visibility are browser-local.
+
 ## Run locally
 
 Open `index.html` through a static file server. The page has no build step or runtime service. The OpenPGP.js CDN script is included in the document head with the integrity value supplied for this deployment.
