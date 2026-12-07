@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="description" content="A live, browser-based calculation model adapted from an Apple Numbers workbook." />
+    <title>Price model · Meetscalc</title>
+    <link rel="stylesheet" href="/meetscalc/styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/openpgp@6.3.3/dist/openpgp.min.js"
+      integrity="sha384-jKDuyUFRJ2AxmzMjqWxr0OAs3+6BqnZdQLftfRT1KEXtBjeUgg1rX8rI0bvd/z9f"
+      crossorigin="anonymous">
+    </script>
+    <script src="/meetscalc/encrypted-labels.js" defer></script>
+    <script src="/meetscalc/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/meetscalc" aria-label="Meetscalc home">
+          <span class="brand-mark">M</span>
+          <span>Meetscalc</span>
+        </a>
+        <span class="live-indicator"><span></span> Live model</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">NUMBERS WORKBOOK · PRICE MODEL</p>
+          <h1>Adjust the inputs.<br /><em>See every result.</em></h1>
+          <p class="intro-copy">A browser-based version of the workbook’s calculation sheet. Values recalculate as you type.</p>
+        </section>
+
+        <section class="model-grid" aria-label="Live calculation model">
+          <div class="card controls-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">01 / INPUTS</p>
+                <h2>Model inputs</h2>
+              </div>
+              <span class="cell-ref">Price model</span>
+            </div>
+
+            <div class="base-inputs">
+              <label class="field-card" for="base-amount">
+                <span class="field-title">Starting amount <span class="cell-ref">B15</span></span>
+                <span class="field-control"><span class="field-prefix">$</span><input id="base-amount" inputmode="decimal" value="250" autocomplete="off" /></span>
+              </label>
+              <label class="field-card" for="share-rate">
+                <span class="field-title">Share rate <span class="cell-ref">B16</span></span>
+                <span class="field-control"><input id="share-rate" inputmode="decimal" value="0.2" autocomplete="off" /><span class="field-suffix">fraction</span></span>
+                <span class="field-hint" id="share-rate-hint">20%</span>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table class="inputs-table">
+                <thead>
+                  <tr><th scope="col">Row</th><th scope="col">Factor</th><th scope="col">Flag / period</th><th scope="col">Applied</th></tr>
+                </thead>
+                <tbody id="factor-rows"></tbody>
+              </table>
+            </div>
+            <p class="table-note">The workbook’s encrypted labels are available in the local decrypt panel below. Numeric cell references are shown here so each input stays traceable.</p>
+          </div>
+
+          <aside class="card results-card" aria-live="polite">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">02 / RESULTS</p>
+                <h2>Calculated values</h2>
+              </div>
+              <span class="status-pill" id="validation-status">Valid inputs</span>
+            </div>
+
+            <div class="hero-result">
+              <span class="result-label">Rounded total <span class="cell-ref">H17</span></span>
+              <strong id="rounded-total">$390.00</strong>
+              <span class="result-sub">Rounded down to the nearest 5</span>
+            </div>
+
+            <div class="result-list">
+              <div class="result-row"><span>Product multiplier <span class="cell-ref">H15</span></span><strong id="product-multiplier">1.5625</strong></div>
+              <div class="result-row"><span>Before rounding <span class="cell-ref">H16</span></span><strong id="before-rounding">$390.63</strong></div>
+              <div class="result-row"><span>Share <span class="cell-ref">H18</span></span><strong id="share-value">$78.00</strong></div>
+              <div class="result-row"><span>Remaining <span class="cell-ref">H19</span></span><strong id="remaining-value">$312.00</strong></div>
+            </div>
+
+            <div class="result-foot">
+              <span>Validated branch status <span class="cell-ref">I21</span></span>
+              <strong id="branch-status">1 · numeric</strong>
+            </div>
+          </aside>
+        </section>
+
+        <section class="card detail-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / CELL OUTPUTS</p>
+              <h2>Formula results</h2>
+            </div>
+            <span class="cell-ref">G3:I19</span>
+          </div>
+          <div class="table-wrap">
+            <table class="formula-table">
+              <thead><tr><th scope="col">Cell row</th><th scope="col">Check / formula</th><th scope="col">Raw branch</th><th scope="col">Validated branch</th></tr></thead>
+              <tbody id="formula-rows"></tbody>
+            </table>
+          </div>
+
+          <div class="formula-summary">
+            <div><span>Raw branch product <span class="cell-ref">H15</span></span><strong id="raw-product">1.5625</strong></div>
+            <div><span>Validated branch product <span class="cell-ref">I15</span></span><strong id="safe-product">1.5625</strong></div>
+            <div><span>Rounded period / 30 <span class="cell-ref">G25</span></span><strong id="period-ratio">1.66666666666667</strong></div>
+          </div>
+        </section>
+
+        <section class="card reference-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">04 / SOURCE ERRORS</p>
+              <h2>Unresolved reference rows</h2>
+            </div>
+            <span class="error-pill">#REF! in source</span>
+          </div>
+          <p class="section-copy">The source workbook has seven formulas that reference a missing cell. Their results are preserved as reference errors.</p>
+          <div class="steps" id="reference-rows"></div>
+          <p class="formula-hint" id="source-validation">Source validation formula: must be 1 or 0</p>
+        </section>
+
+        <details class="card formula-map">
+          <summary>
+            <span><span class="eyebrow">05 / MODEL</span><strong>Formula map and rounding rules</strong></span>
+            <span class="disclosure-mark">+</span>
+          </summary>
+          <div class="formula-map-content">
+            <p>All workbook calculations use the same cell relationships. ROUNDUP moves away from zero; ROUNDDOWN moves toward zero.</p>
+            <pre id="formula-map"></pre>
+          </div>
+        </details>
+
+        <details class="card decrypt-card">
+          <summary>
+            <span><span class="eyebrow">06 / ENCRYPTED LABELS</span><strong>Decrypt labels in this browser</strong></span>
+            <span class="disclosure-mark">+</span>
+          </summary>
+          <div class="decrypt-content">
+            <p>The source stores its labels as OpenPGP messages. Enter a private key or message passphrase to decrypt them locally. The key, passphrase, and decrypted text stay in this page and are not saved or sent anywhere.</p>
+            <label class="decrypt-field" for="private-key">Private key <span class="optional">optional for passphrase-encrypted messages</span><textarea id="private-key" rows="5" spellcheck="false" autocomplete="off" placeholder="-----BEGIN PGP PRIVATE KEY BLOCK-----"></textarea></label>
+            <label class="decrypt-field" for="pgp-passphrase">Key or message passphrase <input id="pgp-passphrase" type="password" autocomplete="new-password" /></label>
+            <div class="decrypt-actions"><button class="primary-button" id="decrypt-button" type="button">Decrypt workbook labels</button><span class="decrypt-status" id="decrypt-status" role="status"></span></div>
+            <div class="label-results" id="label-results" aria-live="polite"></div>
+          </div>
+        </details>
+      </main>
+
+      <footer>
+        <span>Standalone single-page app · Runs in your browser</span>
+        <span>Source workbook calculations preserved</span>
+      </footer>
+    </div>
+  </body>
+</html>
