@@ -12,14 +12,6 @@ ingress:
   rules:
     - match:
         path:
-          exact: /
-      redirect:
-        authority: www.yourdaughterisaslut.online
-        uri: /meetscalc
-        scheme: https
-        redirect_code: 301
-    - match:
-        path:
           prefix: /meetscalc
       component:
         name: meetscalc
@@ -27,8 +19,11 @@ ingress:
     - match:
         path:
           prefix: /
-      component:
-        name: meetscalc
+      redirect:
+        authority: www.yourdaughterisaslut.online
+        uri: /meetscalc
+        scheme: https
+        redirect_code: 301
 static_sites:
   - name: meetscalc
     github:
