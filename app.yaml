@@ -26,9 +26,8 @@ ingress:
         redirect_code: 301
 static_sites:
   - name: meetscalc
-    github:
+    git:
       branch: main
-      deploy_on_push: true
-      repo: dcm/meetscalc
+      repo_clone_url: https://github.com/dcm/meetscalc.git
     source_dir: /
     output_dir: /
