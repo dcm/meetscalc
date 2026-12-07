@@ -158,6 +158,7 @@
     tr.dataset.row = String(row);
     if (row === 2) tr.classList.add('title-row');
     tr.style.height = `${defaultHeights[row]}px`;
+    tr.style.setProperty('--row-height', `${defaultHeights[row]}px`);
 
     const rowHeader = document.createElement('th');
     rowHeader.className = 'row-header';
@@ -337,7 +338,9 @@
     for (let row = 1; row <= totalRows; row += 1) {
       const tr = rowElements.get(row);
       tr.hidden = hiddenRows.has(row);
-      tr.style.height = `${Number(layout.heights[row]) || defaultHeights[row]}px`;
+      const height = Number(layout.heights[row]) || defaultHeights[row];
+      tr.style.height = `${height}px`;
+      tr.style.setProperty('--row-height', `${height}px`);
     }
     renderHiddenControls();
     viewStatus.textContent = `${totalRows - hiddenRows.size} visible rows · ${columns.length - hiddenColumns.size} visible columns`;
@@ -395,6 +398,7 @@
     const move = moveEvent => {
       const height = Math.max(20, Math.min(360, startHeight + moveEvent.clientY - startY));
       tr.style.height = `${height}px`;
+      tr.style.setProperty('--row-height', `${height}px`);
       layout.heights[row] = height;
     };
     const end = () => {
