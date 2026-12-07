@@ -329,7 +329,7 @@
 
   async function decryptOne(armored, privateText, passphrase) {
     if (!window.openpgp) throw new Error('OpenPGP.js did not load. Check the browser connection and integrity hash.');
-    const normalized = armored.replace(/\r+/g, '\n');
+    const normalized = armored.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
     const message = await window.openpgp.readMessage({ armoredMessage: normalized });
     const failures = [];
     if (privateText.trim()) {
