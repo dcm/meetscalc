@@ -498,7 +498,6 @@
     if (['H17', 'I17', 'H18', 'I18', 'H19', 'I19'].includes(address)) {
       return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
     }
-    if (['H16', 'I16'].includes(address)) return `$${output}`;
     return output;
   }
 
